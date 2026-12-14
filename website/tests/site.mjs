@@ -12,7 +12,7 @@ assert.equal(readFileSync(join(directory, 'CNAME'), 'utf8').trim(), 'weft.ecnivs
 const files = readdirSync(directory, { recursive: true }).filter(name => statSync(join(directory, name)).isFile());
 assert.equal(files.some(name => /\.(mp4|mkv|mov|avi|webm|m4v|nut|sci|wasm)$/i.test(name)), false);
 assert.equal(files.includes('player.html'), false);
-assert.deepEqual(files.filter(name => name.endsWith('.js')).sort(), ['hero.js', 'preview.js']);
+assert.deepEqual(files.filter(name => name.endsWith('.js')).sort(), ['header.js', 'hero.js', 'preview.js']);
 const hero = JSON.parse(readFileSync(new URL('../media/hero.json', import.meta.url)));
 assert.equal(createHash('sha256').update(readFileSync(join(directory, 'assets/hero-knot.png'))).digest('hex'), hero.imageSha256);
 const fidelity = JSON.parse(readFileSync(new URL('../../docs/assets/fidelity.json', import.meta.url)));
@@ -36,6 +36,12 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('[data-choice]')].every(choice => !choice.disabled));
   assert.equal(await page.title(), 'Weft');
   assert.equal(await page.locator('header .wordmark').textContent(), 'Ecnivs Weft');
+  assert.equal(await page.locator('header .header-home-link').getAttribute('href'), 'https://ecnivs.com/');
+  await page.locator('#weft-products-trigger').click();
+  assert.equal(await page.locator('#weft-products-panel').isVisible(), true);
+  assert.equal(await page.locator('#weft-products-panel .nav-dropdown-item').count(), 3);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#weft-products-panel').isHidden(), true);
   assert.equal(await page.locator('header nav a[href="/docs/"]').count(), 0);
   assert.equal(await page.locator('footer a[href="/docs/"]').count(), 1);
   assert.equal(await page.locator('h1').evaluate(element => getComputedStyle(element).textTransform), 'uppercase');
