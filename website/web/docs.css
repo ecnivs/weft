@@ -54,6 +54,9 @@
   margin: 0 0 18px;
 }
 .doc-location a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   text-decoration: none;
 }
 .doc-content {
@@ -165,6 +168,11 @@
   color: var(--muted);
   border-top: 1px solid var(--border);
 }
+.doc-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
 .docs-outline p {
   margin: 0 0 14px;
   font-family: var(--label);
@@ -175,7 +183,9 @@
   color: var(--info);
 }
 .docs-outline a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
   color: var(--muted);
   text-decoration: none;
   font-size: 13px;

@@ -1146,6 +1146,9 @@ h2 {
   font-size: 13px;
 }
 .site-footer-compact nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   text-decoration: none;
   color: var(--muted);
 }
