@@ -23,10 +23,11 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-nav-ready="false" data-nav-open="false">
-    <a class="wordmark" href="/" aria-label="Ecnivs Weft home"><span class="brand-pixels" aria-hidden="true"></span><span class="brand-text"><span class="brand-parent">Ecnivs</span> Weft</span></a>
+    <a class="wordmark" href="/" aria-label="Ecnivs Weft home"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path fill="#0f0d0e" d="M0 0h32v32H0z"/><path fill="#cd9153" d="M3 3h26v26H3z"/><path fill="#0f0d0e" d="M6 6h20v20H6z"/><path fill="#f1ece2" d="M11 9h3v3h4v3h4v3h-4v3h-4v3h-3z"/></svg><span class="brand-text"><span class="brand-parent">Ecnivs</span> Weft</span></a>
     <nav id="site-navigation" aria-label="Main navigation">
       <a href="#problem">Problem</a>
       <a href="#watch">Compare</a>
+      <a href="#specs">Format</a>
       <a href="#build">Encode</a>
     </nav>
     <div class="header-controls">
@@ -61,9 +62,9 @@
     <section class="hero-cover" aria-labelledby="intro-title">
       <div class="hero-layout page-width">
         <div class="hero-copy">
-          <p class="hero-eyebrow">Weft · ASCII Video Codec &amp; .sci Container</p>
-          <h1 id="intro-title">Video<br>without<br><span class="hero-payoff">pixels</span></h1>
-          <div class="hero-summary">
+          <p class="hero-eyebrow hero-enter-1">Weft · ASCII Video Codec &amp; .sci Container</p>
+          <h1 id="intro-title" class="hero-enter-2">Video<br>without<br><span class="hero-payoff">pixels</span></h1>
+          <div class="hero-summary hero-enter-3">
             <p class="hero-description">Conventional codecs trap every frame inside opaque binary blocks that external tools cannot read or inspect. Weft encodes picture as colored ASCII glyphs with Opus audio and seeking in one <code>.sci</code> file.</p>
             <div class="hero-actions">
               <a class="button primary" href="/docs/encoding/">Start encoding <span aria-hidden="true">↗</span></a>
@@ -76,16 +77,22 @@
             </ul>
           </div>
         </div>
-        <figure class="hero-art" data-glyph-art role="img" aria-label="The same woven knot changes from visible ASCII characters into detailed Weft glyphs and back">
-          <canvas width="960" height="720" aria-hidden="true"></canvas>
-          <img src="/assets/hero-knot.png" crossorigin="anonymous" width="960" height="720" alt="" aria-hidden="true">
-        </figure>
+        <div class="hero-specimen hero-enter-4">
+          <div class="specimen-bar">
+            <span class="specimen-meta">knot.sci · 960×720 · sci-ascii-scene-v1</span>
+            <span id="hero-phase-pill" class="specimen-pill">60-col ASCII</span>
+          </div>
+          <figure class="hero-art" data-glyph-art role="img" aria-label="The same woven knot changes from visible ASCII characters into detailed Weft glyphs and back">
+            <canvas width="960" height="720" aria-hidden="true"></canvas>
+            <img src="/assets/hero-knot.png" crossorigin="anonymous" width="960" height="720" alt="" aria-hidden="true">
+          </figure>
+        </div>
       </div>
     </section>
 
     <section id="problem" class="story-band" aria-labelledby="story-title">
       <div class="page-width story-grid">
-        <div class="story-lead">
+        <div class="story-lead" data-reveal>
           <p class="eyebrow">The Real Bottleneck</p>
           <h2 id="story-title">Video stays locked inside opaque streams</h2>
           <p>Standard encoders throw away symbol structure and bind playback to heavy decoder pipelines. Meanwhile, text-based video experiments usually drop color, break audio sync, or lose seeking.</p>
@@ -95,7 +102,7 @@
         </div>
 
         <ol class="problem-list">
-          <li class="problem-item">
+          <li class="problem-item" data-reveal>
             <span class="problem-num">01</span>
             <div>
               <h3>Opaque codecs hide frame structure from your tools</h3>
@@ -103,7 +110,7 @@
               <p class="problem-resolution">Weft fits every frame into layered printable ASCII cells with color attributes and reflections, preserving an explicit symbol representation from storage through display.</p>
             </div>
           </li>
-          <li class="problem-item">
+          <li class="problem-item" data-reveal>
             <span class="problem-num">02</span>
             <div>
               <h3>ASCII video hacks strip sound and break scrubbing</h3>
@@ -111,7 +118,7 @@
               <p class="problem-resolution">One <code>.sci</code> archive binds fitted glyph compositions, Opus audio, explicit presentation times, checksums, and independent seek chunks playable over HTTP byte ranges.</p>
             </div>
           </li>
-          <li class="problem-item">
+          <li class="problem-item" data-reveal>
             <span class="problem-num">03</span>
             <div>
               <h3>Custom formats split encoding and playback stacks</h3>
@@ -124,14 +131,14 @@
     </section>
 
     <section id="watch" class="comparison-section page-width" aria-labelledby="comparison-title">
-      <div class="section-intro">
+      <div class="section-intro" data-reveal>
         <div>
           <p class="eyebrow">Blind Test</p>
           <h2 id="comparison-title">Guess which one is Weft</h2>
         </div>
         <p class="section-sub">One clip is the original video; one is encoded with Weft. Click a clip to find out.</p>
       </div>
-      <div class="comparison" data-comparison data-media="">
+      <div class="comparison" data-comparison data-media="" data-reveal>
         <div class="comparison-grid">
           <button type="button" class="guess-option" data-choice="0" aria-label="Choose clip A as Weft" disabled>
             <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/source-poster.png"><img src="/assets/source-preview.webp" width="400" height="225" alt="Source animation"></picture>
@@ -147,49 +154,89 @@
       </div>
     </section>
 
-    <section class="product-region" aria-labelledby="product-title">
+    <section id="specs" class="product-region" aria-labelledby="product-title">
       <div class="product-section page-width">
-        <div class="spec-grid">
-          <div class="spec-lead">
+        <div class="section-intro" data-reveal>
+          <div>
             <p class="eyebrow">Inside .sci</p>
             <h2 id="product-title">Built to inspect, seek, and verify</h2>
-            <p>Every archive pairs deterministic visual records with bounded delivery so players stay predictable without hidden transcoding.</p>
-            <a class="editorial-link" href="/docs/architecture/">Read architecture docs <span aria-hidden="true">↗</span></a>
           </div>
-          <dl class="spec-list">
-            <div class="spec-row">
-              <dt><span>01 / Glyphs</span><strong>Layered ASCII picture</strong></dt>
-              <dd>Frames partition into spatial groups of printable glyphs, color attributes, and reflections, keeping every picture structured as symbols rather than raw pixels.</dd>
+          <a class="editorial-link" href="/docs/architecture/">Read architecture docs <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <dl class="spec-cards">
+          <div class="spec-card" data-reveal>
+            <dt><span>01 / Glyphs</span><strong>Layered ASCII picture</strong></dt>
+            <dd>Frames partition into spatial groups of printable glyphs, color attributes, and reflections, keeping every picture structured as symbols rather than raw pixels.</dd>
+            <ul class="spec-chips" aria-label="Glyph encoding details">
+              <li>sci-ascii-scene-v1</li>
+              <li>4 adaptive layers</li>
+              <li>8-bit RGB</li>
+            </ul>
+          </div>
+          <div class="spec-card" data-reveal>
+            <dt><span>02 / Container</span><strong>Self-contained seekable archive</strong></dt>
+            <dd>Prepared renditions, presentation timing, Opus audio, checksums, and independent seek boundaries live together for byte-range playback.</dd>
+            <ul class="spec-chips" aria-label="Container details">
+              <li>HTTP Byte-Range</li>
+              <li>48 kHz Opus</li>
+              <li>Per-chunk CRC</li>
+            </ul>
+          </div>
+          <div class="spec-card" data-reveal>
+            <dt><span>03 / Runtime</span><strong>Portable Rust and WebAssembly</strong></dt>
+            <dd><code>crates/weft</code> decodes archives without FFmpeg or a web server, running the same validated path in CLI tools and browser workers.</dd>
+            <ul class="spec-chips" aria-label="Runtime details">
+              <li>Zero FFmpeg</li>
+              <li>Canvas + WebGL2</li>
+              <li>Safe worker cache</li>
+            </ul>
+          </div>
+        </dl>
+
+        <div class="metrics-panel" data-reveal>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <strong class="metric-value">18.33%</strong>
+              <span class="metric-label">Smaller 10s multi-tier archive with SCI v6 packing vs v4 across 2,408 frames</span>
             </div>
-            <div class="spec-row">
-              <dt><span>02 / Container</span><strong>Self-contained seekable archive</strong></dt>
-              <dd>Prepared renditions, presentation timing, Opus audio, checksums, and independent seek boundaries live together for byte-range playback.</dd>
+            <div class="metric-item">
+              <strong class="metric-value">360p to 1080p</strong>
+              <span class="metric-label">Synced renditions preserving source cadence up to 60 FPS inside one archive</span>
             </div>
-            <div class="spec-row">
-              <dt><span>03 / Runtime</span><strong>Portable Rust and WebAssembly</strong></dt>
-              <dd><code>crates/weft</code> decodes archives without FFmpeg or a web server, running the same validated path in CLI tools and browser workers.</dd>
+            <div class="metric-item">
+              <strong class="metric-value">3 of 3 at 360p</strong>
+              <span class="metric-label">Uninterrupted 2x browser streaming runs, with documented limits at 720p and 1080p</span>
             </div>
-          </dl>
+          </div>
+          <div class="metrics-foot">
+            <p>Measured benchmarks preserve failed targets and raw tradeoffs alongside size savings.</p>
+            <a class="editorial-link" href="/docs/research/">Read research telemetry <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="build" class="build-section page-width" aria-labelledby="build-title">
-      <div class="build-copy">
+      <div class="build-copy" data-reveal>
         <p class="eyebrow">Start Here</p>
         <h2 id="build-title">Encode your first clip</h2>
         <p class="section-copy">Prepare an archive from the command line, inspect its tracks and seek index, then decode frames or embed the Rust reader.</p>
         <div class="build-links">
           <a class="button primary" href="/docs/encoding/">Encoding guide <span aria-hidden="true">↗</span></a>
-          <a class="editorial-link" href="/docs/integration/">Integration guide</a>
+          <a class="button secondary" href="/docs/integration/">Integration guide</a>
         </div>
       </div>
-      <div class="command-window">
+      <div class="command-window" data-reveal data-command-window>
         <div class="command-bar">
-          <span>weft-cli</span>
-          <span>.sci</span>
+          <div class="command-tabs" role="tablist" aria-label="Usage examples">
+            <button type="button" class="command-tab" role="tab" aria-selected="true" data-snippet="cli">weft-cli</button>
+            <button type="button" class="command-tab" role="tab" aria-selected="false" data-snippet="rust">crates/weft</button>
+            <button type="button" class="command-tab" role="tab" aria-selected="false" data-snippet="format">.sci layout</button>
+          </div>
+          <button type="button" class="command-copy" data-copy-command aria-label="Copy snippet">Copy</button>
         </div>
-        <pre><code>weft encode input.mp4 output.sci
+        <pre><code id="command-snippet">weft encode input.mp4 output.sci
 weft inspect output.sci
 weft decode output.sci 30 frame.ppm</code></pre>
         <div class="command-foot">

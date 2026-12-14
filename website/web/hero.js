@@ -77,6 +77,11 @@ if (context) {
       }
       const view = progress === 0 ? 'ascii' : progress === 1 ? 'weft' : 'transition';
       artwork.dataset.view = view;
+      const phasePill = document.getElementById('hero-phase-pill');
+      if (phasePill) {
+        phasePill.textContent =
+          view === 'ascii' ? '60-col ASCII' : view === 'weft' ? '4-layer SCI' : 'Fitting layers';
+      }
     }
     let elapsed = 0, previous, lastPaint = 0, request;
     let visible = true;

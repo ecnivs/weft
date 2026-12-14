@@ -109,6 +109,10 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('[data-choice]')].every(choice => !choice.disabled));
   assert.equal(await page.locator('main').innerText().then(text => /prerender|reconstruction|ecnivs labs|media credits|Winter Drive/i.test(text)), false);
   for (const clip of ['source', 'weft']) assert.ok(requests.some(url => new URL(url).pathname.endsWith(`/assets/${clip}-preview.webp`)), 'Both animations must load automatically.');
+  await page.locator('[data-command-window] [data-snippet="rust"]').click();
+  assert.match(await page.locator('#command-snippet').textContent(), /Archive::open/);
+  await page.locator('[data-command-window] [data-snippet="cli"]').click();
+  assert.match(await page.locator('#command-snippet').textContent(), /weft encode/);
   const screenshots = process.env.SCREENSHOT_DIR;
   if (screenshots) mkdirSync(screenshots, { recursive: true });
   for (const [name, width, height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['small-mobile',320,740]]) {

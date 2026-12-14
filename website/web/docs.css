@@ -115,8 +115,8 @@
 .doc-content pre {
   overflow-x: auto;
   background: var(--surface);
-  border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 var(--shadow);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.36);
   padding: 20px;
   margin: 0 0 24px;
   line-height: 1.8;
@@ -128,9 +128,7 @@
   background: transparent;
 }
 .doc-content table {
-  display: block;
   width: 100%;
-  overflow-x: auto;
   border-collapse: collapse;
   margin: 24px 0;
   font-size: 14px;
@@ -148,9 +146,10 @@
 }
 .doc-content blockquote {
   color: var(--muted);
-  padding: 14px 18px;
+  padding: 16px 20px;
   background: var(--surface);
   border-left: 2px solid var(--info);
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
 }
 .doc-content img {
   max-width: 100%;
@@ -229,6 +228,10 @@
   }
   .doc-content pre {
     padding: 16px;
+  }
+  .doc-content table {
+    display: block;
+    overflow-x: auto;
   }
 }
 .doc-content code { border-radius: var(--radius-xs, 4px); }
