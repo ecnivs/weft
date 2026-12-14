@@ -36,7 +36,7 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('[data-choice]')].every(choice => !choice.disabled));
   assert.equal(await page.title(), 'Weft');
   assert.equal(await page.locator('header .wordmark').textContent(), 'Ecnivs Weft');
-  assert.equal(await page.locator('header .header-home-link').getAttribute('href'), 'https://ecnivs.com/');
+  assert.equal(await page.locator('header .header-home-link').count(), 0);
   await page.locator('#weft-products-trigger').click();
   assert.equal(await page.locator('#weft-products-panel').isVisible(), true);
   assert.equal(await page.locator('#weft-products-panel .nav-dropdown-item').count(), 3);
