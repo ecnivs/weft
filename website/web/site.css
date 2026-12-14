@@ -393,7 +393,7 @@ h2 {
   overflow: hidden;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   padding-block: 44px 76px;
-  background: transparent;
+  background: var(--background);
 }
 .hero-layout {
   display: grid;
@@ -473,6 +473,8 @@ h2 {
   aspect-ratio: 4 / 3;
   background: transparent;
   mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(48% 48% at 50% 57%, #000 84%, transparent 99%);
+  mask-image: radial-gradient(48% 48% at 50% 57%, #000 84%, transparent 99%);
 }
 .hero-art canvas,
 .hero-art img {
