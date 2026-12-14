@@ -322,7 +322,6 @@ code {
 .secondary:hover,
 .badge:hover {
   background: color-mix(in srgb, var(--raised) 82%, var(--text) 8%);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
   color: var(--text);
 }
 
@@ -652,7 +651,7 @@ h2 {
   background: var(--surface);
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.38);
   transition:
-    border-color 160ms ease,
+    background-color 160ms ease,
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -678,13 +677,14 @@ h2 {
   border-top: 1px solid var(--border);
   background: var(--raised);
   font: 600 15px / 1.5 var(--label);
+  transition: background-color 160ms ease, color 160ms ease;
 }
 .guess-option:not(:disabled):hover {
-  border-color: var(--accent);
   transform: translateY(-2px);
   box-shadow: 0 24px 48px rgb(0 0 0 / 0.48);
 }
 .guess-option:not(:disabled):hover .clip-label {
+  background: color-mix(in srgb, var(--raised) 82%, var(--text) 8%);
   color: var(--accent);
 }
 .guess-option [data-picked] {
@@ -770,11 +770,11 @@ h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   transition:
-    border-color 180ms ease,
+    background-color 180ms ease,
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .spec-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--surface) 45%, var(--background));
   transform: translateY(-2px);
 }
 .spec-card dt {
@@ -915,23 +915,22 @@ h2 {
 .command-tab {
   min-height: 32px;
   padding: 4px 12px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .command-tab:hover {
   color: var(--text);
-  background: rgb(255 255 255 / 0.05);
+  background: rgb(255 255 255 / 0.06);
 }
 .command-tab[aria-selected="true"] {
-  background: var(--surface);
-  border-color: var(--border);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--text);
 }
 .command-copy {
   min-height: 32px;
@@ -943,11 +942,11 @@ h2 {
   font-family: var(--label);
   font-size: 12px;
   font-weight: 600;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .command-copy:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--raised) 82%, var(--text) 8%);
+  color: var(--text);
 }
 .command-window pre {
   font: 400 13.5px / 1.9 var(--mono);
