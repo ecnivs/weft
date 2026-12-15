@@ -8,10 +8,8 @@ The workspace separates the visual codec from source ingestion, browser playback
 | `crates/weft-media` | FFprobe metadata, FFmpeg ingestion, synchronized audio and archive writing. |
 | `crates/weft-cli` | Encode, inspect and reconstruct commands. |
 | `crates/weft-wasm` | Browser ABI for the Rust decoder. |
-| `website/web` | Public landing page and image previews. |
 | `player/web` | Local SCI player and decoder workers. |
 | `player/server` | Local HTTP ranges, ingestion API and persistent catalog. |
-| `website/tests` | Public site and documentation checks. |
 | `player/tests` | Browser agreement, ingestion, playback and benchmark runners. |
 | `shared` | Common web assets and comparison preparation. |
 | `formats` | SCI format specification. |
@@ -32,15 +30,13 @@ Audio drives the presentation clock when present. Seeking stops scheduled audio,
 
 Presentation and in-flight reconstructed images share a 64 MiB budget, with at most sixteen queued or reserved source events and a 250 ms wall-time decoding horizon, scaled by playback speed. Worker modules and CPU presentation surfaces initialize before the clock starts. Future dependency chains leave a frame reservation available for the next contiguous source event. Play and resume retain the prepared decoder pool and wait for up to sixteen contiguous source events of lead before starting the clock. At 2x, the target is at most 200 ms of wall time and remains subject to the image budget. This preparation is bounded by the remaining source duration; it does not hide later stalls or skip source dependencies. The compressed and decoded-audio cache is bounded to 80 MiB, with a separate 48 MiB request budget. Four maximum-size visual chunks and their decoded audio must fit concurrently; the former 64 MiB cache could not hold that working set. Decoder state, browser surfaces and graphics driver allocations are not included in the presentation budget. These are pipeline limits, not a total browser memory guarantee.
 
-The public website shows licensed animated WebP exports of actual SCI output. It has no full player, ingestion form, playlist or server API dependency. Its Pages artifact excludes the native player and decoder. The local Rust server serves a separate player page with real SCI decoding; Pages does not run Rust ingestion.
-
 ## Local storage
 
 The local server retains source downloads in ignored `videos/` storage. Each library keeps ready archives in `videos/sci/LIBRARY_ID/` and its catalog in the selected data directory. Ready entries reuse stored SCI on restart; interrupted or obsolete profiles regenerate from retained sources.
 
 One process owns a data directory. Job revisions prevent a removed entry from being restored by an older preparation job. Original source files are ingestion inputs and are never served as visual playback.
 
-The local server binds to loopback by default and checks mutation origins and loopback hosts. It is intended for a trusted local library. Exposing its ingestion API requires an application's authentication, authorization, TLS and quotas. The public GitHub Pages build includes no ingestion service.
+The local server binds to loopback by default and checks mutation origins and loopback hosts. It is intended for a trusted local library. Exposing its ingestion API requires an application's authentication, authorization, TLS and quotas.
 
 ## Compatibility
 

@@ -107,7 +107,7 @@ try {
   if (previewDurationMs !== webpDuration(await readFile(join(stage, 'weft-preview.webp')))) throw new Error('Comparison preview timing differs.');
   const names = ['source-preview.webp', 'weft-preview.webp', 'source-1080.png', 'weft-1080.png', 'source-poster.png', 'weft-poster.png'];
   const prepared = Object.fromEntries(await Promise.all(names.map(async name => [name, await digest(join(stage, name))])));
-  if (['source', 'weft'].some(name => prepared[`${name}-preview.webp`].bytes > 5 * 1024 * 1024)) throw new Error('Preview exceeds the website image budget.');
+  if (['source', 'weft'].some(name => prepared[`${name}-preview.webp`].bytes > 5 * 1024 * 1024)) throw new Error('Preview exceeds the preview image budget.');
   await command(cli, ['encode', source, join(stage, 'sample.sci'), '--heights', '360', '--fps', 'source']);
   const sample = await digest(join(stage, 'sample.sci'));
   const sampleMetadata = JSON.parse((await command(cli, ['inspect', join(stage, 'sample.sci')])).toString());

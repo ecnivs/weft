@@ -6,7 +6,7 @@ Start with [the introduction](introduction.md), then follow the guide for your u
 
 - [Encoding](encoding.md): ingest media, select renditions and inspect archives.
 - [Integration](integration.md): fit frames and read SCI from Rust.
-- [Website](website.md): build and preview the GitHub Pages site.
+- [Player](player.md): run the local SCI player.
 
 ## Understanding the implementation
 
@@ -18,4 +18,4 @@ Start with [the introduction](introduction.md), then follow the guide for your u
 
 - [Contributing](../CONTRIBUTING.md): development setup, checks and review expectations.
 - [Benchmarking](benchmarking.md): controlled fidelity, encoding and playback comparisons.
-- [Asset notices](../website/ASSETS.md): the published sample, retained research reel and font licenses.
+- [Asset notices](assets.md): the comparison media, retained research reel and font licenses.

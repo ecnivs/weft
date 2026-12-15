@@ -48,12 +48,9 @@ npm test --prefix player
 npm run test:ingestion --prefix player
 npm run test:native --prefix player
 npm run test:e2e --prefix player
-npm ci --prefix website
-npm run build --prefix website
-npm test --prefix website
 ```
 
-CI runs Rust checks on Linux, macOS and Windows and checks the minimum Rust version separately. Avoid platform-specific paths and shell assumptions. Browser changes need desktop and phone checks, controls, seeking, audio, failure handling and cached playback. The static site suite checks preview playback, comparison guesses and persistent results, docs navigation and responsive layouts. SCI playback is verified separately by the native player and end-to-end suites.
+CI runs Rust checks on Linux, macOS and Windows and checks the minimum Rust version separately. Avoid platform-specific paths and shell assumptions. Browser changes need desktop and phone checks, controls, seeking, audio, failure handling and cached playback. SCI playback is verified by the native player and end-to-end suites.
 
 ## Performance work
 

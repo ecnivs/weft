@@ -28,4 +28,4 @@ Files use `.sci`, with internal container version 6 and one scene-v1 visual repr
 
 ## Next steps
 
-Use [the CLI](encoding.md) to prepare an archive, [the Rust library](integration.md) to integrate the codec, or [the website](website.md) to watch the sample. Read [research status](research.md) before interpreting performance claims.
+Use [the CLI](encoding.md) to prepare an archive, [the Rust library](integration.md) to integrate the codec, or [the local player](player.md) to watch the sample. Read [research status](research.md) before interpreting performance claims.

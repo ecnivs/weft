@@ -1,9 +1,0 @@
-{
-  "recipe": "website/scripts/prepare-hero.mjs",
-  "width": 960,
-  "height": 720,
-  "sourceSha256": "c7db7e612f4c06f136f1f77c91822bdc6193b1d07d9761c109b6db7c1a58b36a",
-  "archiveSha256": "76ec37df8883c7783edfac15ac7a764f639b1a5aeeaa5173562742ed4bed9871",
-  "image": "hero-knot.png",
-  "imageSha256": "89c81fd847dc48727e63e90cddfdd1cd9eb78d6bea99d4cc0372608978482082"
-}

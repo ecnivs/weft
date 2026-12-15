@@ -41,22 +41,13 @@ cargo run -p weft-cli --release -- decode videos/output.sci 30 frame.ppm
 
 `decode` writes an RGB PPM reconstructed from a zero-based presentation frame. Existing output archives are never overwritten. [Encoding options](docs/encoding.md) cover resolution selection, timing and fitting options.
 
-To build the website (Node.js 22 or newer):
-
-```sh
-npm ci --prefix website
-npm run build --prefix website
-```
-
-`website/dist/` is the GitHub Pages artifact for `weft.ecnivs.com`. It contains the product website, image previews and hosted documentation. The local SCI player, ingestion server, tests and benchmarks live separately under `player/`. Original footage stays in the ignored `videos/` directory. Deployment uses a manually triggered [workflow](.github/workflows/deploy-website.yml). [Website development](docs/website.md) covers local preview and hosting.
-
 ## Documentation
 
 - [Introduction](docs/introduction.md): the representation and project goals.
 - [Encoding](docs/encoding.md): source preparation and CLI options.
 - [Integration](docs/integration.md): using the Rust codec and archive reader.
 - [Architecture](docs/architecture.md): ingestion, decoding and playback boundaries.
-- [Website](docs/website.md): static build, local server and GitHub Pages.
+- [Player](docs/player.md): run the local SCI player.
 - [Benchmarks](docs/benchmarking.md): reproducible comparisons and validation.
 - [SCI specification](formats/SCI.md): the binary format and reconstruction rules.
 - [Full index](docs/index.md).
@@ -73,4 +64,4 @@ Fork, make a focused change, and open a pull request against `master`. Codec cha
 
 [Weft Noncommercial License 1.0](LICENSE). Noncommercial use is free. Commercial use requires a separate paid license from the applicable copyright holders, including use by solo developers.
 
-Media and fonts have separate terms. See [asset notices](website/ASSETS.md) and the notices under [shared/web/fonts](shared/web/fonts).
+Media and fonts have separate terms. See [asset notices](docs/assets.md) and the notices under [shared/web/fonts](shared/web/fonts).

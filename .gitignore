@@ -1,7 +1,6 @@
 /target/
 /player/web/decoder.wasm
 /player/web/glyphs.json
-/website/dist/
 **/node_modules/
 /data/
 /videos/
