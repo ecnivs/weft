@@ -64,6 +64,6 @@ Open against `master`. Explain the problem, resulting behavior and validation. I
 
 Commit subjects should be short, imperative and specific. Existing history uses ordinary descriptions; a type prefix is optional. Do not add creator attribution to project artifacts.
 
-Report ordinary bugs through [GitHub issues](https://github.com/ecnivslabs/weft/issues). For vulnerabilities, use [private reporting](https://github.com/ecnivslabs/weft/security/advisories/new) if enabled, or contact the maintainer through [ecnivs](https://ecnivs.com) before sharing sensitive details publicly.
+Report ordinary bugs through [GitHub issues](https://github.com/ecnivs/weft/issues). For vulnerabilities, use [private reporting](https://github.com/ecnivs/weft/security/advisories/new) if enabled, or contact the maintainer through [ecnivs](https://ecnivs.com) before sharing sensitive details publicly.
 
 The [software license](LICENSE) restricts commercial use. Contributions do not automatically assign copyright or grant rights held by third parties.

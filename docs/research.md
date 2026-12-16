@@ -177,12 +177,12 @@ The scalar oracle checks all 4096 binary patch masks, 8192 randomized patches, g
 
 ## Historical measurements
 
-Earlier reports and raw measurement JSON remain in the repository history at [cef572b](https://github.com/ecnivslabs/weft/tree/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs). They describe the code and fixtures tested at that revision, not a new run of the current checkout.
+Earlier reports and raw measurement JSON remain in the repository history at [cef572b](https://github.com/ecnivs/weft/tree/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs). They describe the code and fixtures tested at that revision, not a new run of the current checkout.
 
-- [SCI results](https://github.com/ecnivslabs/weft/blob/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/research.md): corpus, targets, compression failures and resource limits.
-- [Legacy fidelity comparisons](https://github.com/ecnivslabs/weft/blob/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/fidelity.md): reflected ASCII improved RGB error but increased size and runtime.
-- [Playback pipeline](https://github.com/ecnivslabs/weft/blob/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/playback-pipeline.md): bounded playback work and remaining stalls.
-- [Raw measurements](https://github.com/ecnivslabs/weft/tree/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/measurements): recorded inputs, hashes, samples and scope.
+- [SCI results](https://github.com/ecnivs/weft/blob/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/research.md): corpus, targets, compression failures and resource limits.
+- [Legacy fidelity comparisons](https://github.com/ecnivs/weft/blob/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/fidelity.md): reflected ASCII improved RGB error but increased size and runtime.
+- [Playback pipeline](https://github.com/ecnivs/weft/blob/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/playback-pipeline.md): bounded playback work and remaining stalls.
+- [Raw measurements](https://github.com/ecnivs/weft/tree/cef572b67b5e91beb46ebab6495e85cfd81ddfe0/docs/measurements): recorded inputs, hashes, samples and scope.
 
 Removed research implementations remain available in repository history. Experimental results do not become production guarantees until an implemented change receives agreement tests and a new controlled comparison.
 

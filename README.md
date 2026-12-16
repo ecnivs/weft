@@ -1,10 +1,10 @@
 <img src="docs/assets/banner.png" alt="Weft, ASCII video codec" width="100%">
 
 <p align="center">
-  <a href="https://github.com/ecnivslabs/weft/stargazers"><img src="https://img.shields.io/github/stars/ecnivslabs/weft?style=flat-square" alt="GitHub stars"></a>
-  <a href="https://github.com/ecnivslabs/weft/issues"><img src="https://img.shields.io/github/issues/ecnivslabs/weft?style=flat-square" alt="GitHub issues"></a>
+  <a href="https://github.com/ecnivs/weft/stargazers"><img src="https://img.shields.io/github/stars/ecnivs/weft?style=flat-square" alt="GitHub stars"></a>
+  <a href="https://github.com/ecnivs/weft/issues"><img src="https://img.shields.io/github/issues/ecnivs/weft?style=flat-square" alt="GitHub issues"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Noncommercial-CD9153?style=flat-square" alt="Noncommercial license"></a>
-  <img src="https://img.shields.io/github/languages/top/ecnivslabs/weft?style=flat-square" alt="Main language">
+  <img src="https://img.shields.io/github/languages/top/ecnivs/weft?style=flat-square" alt="Main language">
 </p>
 
 Weft is a Rust video codec built around ASCII symbols. The encoder fits source frames into colored glyph compositions, stores them in a seekable `.sci` archive, and the decoder reconstructs the picture from those compositions. Opus audio lives in the same archive.
